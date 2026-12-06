@@ -20,10 +20,12 @@ img{display:block;max-width:100%}
  mask:linear-gradient(to top,#000 0,#000 6px,rgba(0,0,0,.4) 12px,rgba(0,0,0,.15) 18px,rgba(0,0,0,.09) 24px,rgba(0,0,0,.02) 30px,rgba(0,0,0,.02) 100%)}
 .btn span{position:relative;z-index:2;display:flex;align-items:center;gap:9px;line-height:1;text-shadow:0 1px 2px rgba(0,20,30,.5)}
 .btn svg{width:20px;height:20px;fill:#fff}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+@media (hover:hover) and (pointer:fine){
+.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}}
 .ghost{display:inline-grid;place-items:center;height:54px;padding:0 26px;border-radius:14px;font-family:var(--fh);font-size:15px;font-weight:600;letter-spacing:-.01em;
  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.02);backdrop-filter:blur(8px);transition:background .25s}
-.ghost:hover{background:rgba(255,255,255,.07)}
+@media (hover:hover) and (pointer:fine){
+.ghost:hover{background:rgba(255,255,255,.07)}}
 
 /* ---------- navegação ---------- */
 .nav{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(calc(100% - 24px),720px);height:58px;border-radius:29px;
@@ -58,7 +60,8 @@ img{display:block;max-width:100%}
  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .24s,transform .28s,visibility .28s}
 .nav.open .menu{opacity:1;visibility:visible;transform:none}
 .menu a.l{display:block;font-size:16px;padding:12px 15px;border-radius:12px}
-.menu a.l:hover{background:rgba(255,255,255,.12)}
+@media (hover:hover) and (pointer:fine){
+.menu a.l:hover{background:rgba(255,255,255,.12)}}
 .menu .btn{width:100%;margin-top:8px;height:48px}
 @media(min-width:860px){
  .burger{display:none}
@@ -189,7 +192,9 @@ footer .dev b{color:#79e0f1;font-weight:600;letter-spacing:.08em}
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:30px;padding:0 12px 0 14px;border-radius:30px;font-family:var(--fh);font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:#fff;
  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s}
 .more svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.t:hover .more,.t:focus-visible .more{background:rgba(255,255,255,.22)}
+.t:focus-visible .more{background:rgba(255,255,255,.22)}
+@media (hover:hover) and (pointer:fine){
+.t:hover .more{background:rgba(255,255,255,.22)}}
 
 /* ---------- pop-up de informações (bottom sheet no celular, cartão no desktop) ---------- */
 html.lock{overflow:hidden}
@@ -231,3 +236,14 @@ dialog.sheet::backdrop{background:rgba(2,6,16,.72);-webkit-backdrop-filter:blur(
 .sh-img img{object-position:50% 40%}
 .final .cta .btn,.final .cta .ghost{width:min(100%,264px)}
 .photo{aspect-ratio:4/3.2}
+
+/* ---- polimento de movimento e toque (skills: Emil Kowalski animate + mobile-native, Vercel web-design-guidelines) ---- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,summary,label,select,[role=button]{touch-action:manipulation}
+button,.btn,.ghost,[role=button]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.btn,.ghost{transition-timing-function:var(--ease-out)}
+.btn:active,.ghost:active,.chips button:active{transform:scale(.97);transition-duration:.12s}
+.chips button{transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.menu{transition-timing-function:var(--ease-out)}
+.burger span{transition-timing-function:var(--ease-out)}
